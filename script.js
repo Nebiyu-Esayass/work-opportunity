@@ -49,6 +49,15 @@ let turnstileToken = "";
 let turnstileWidgetId = null;
 const registeredPhoneNumbers = new Set();
 const registeredIdentities = new Set();
+
+const birthdayInput = document.querySelector("#birthday");
+const today = new Date();
+const todayIso = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, "0"),
+  String(today.getDate()).padStart(2, "0"),
+].join("-");
+birthdayInput.max = todayIso;
 let currentLanguage = localStorage.getItem("language") === "en" ? "en" : "am";
 const englishText = new Map(
   Object.entries({
@@ -321,6 +330,11 @@ const applyLanguage = (language) => {
   submissionNoticePrimary.lang = language === "en" ? "en" : "am";
   submissionNoticeSecondary.hidden = language === "en";
   photoStatus.textContent = translate(photoStatusCopy.am, photoStatusCopy.en);
+  if (photoStatusCopy.state === "error") {
+    photoInput.setCustomValidity(
+      translate(photoStatusCopy.am, photoStatusCopy.en),
+    );
+  }
   if (photoStatusCopy.state) photoStatus.dataset.state = photoStatusCopy.state;
   if (!validationSummary.hidden) {
     validationMessage.textContent = translate(
@@ -380,6 +394,7 @@ if (guideToggle && formGuide) {
 const showPhotoError = (amharic, english) => {
   clearPhoto();
   setPhotoStatus(amharic, english, "error");
+  photoInput.setCustomValidity(translate(amharic, english));
   photoInput.setAttribute("aria-invalid", "true");
   photoDropzone.classList.add("is-invalid");
 };
@@ -400,9 +415,26 @@ const choosePhoto = (file) => {
     return;
   }
 
+  if (file.size === 0) {
+    showPhotoError(
+      "የተመረጠው ፋይል ባዶ ነው። ሌላ ፎቶ ይምረጡ።",
+      "The selected file is empty. Choose another photo.",
+    );
+    return;
+  }
+
+  if (file.size > maxPhotoSize) {
+    showPhotoError(
+      "ፎቶው ከ 5 MB መብለጥ የለበትም።",
+      "The photo must be 5 MB or smaller.",
+    );
+    return;
+  }
+
   if (photoObjectUrl) URL.revokeObjectURL(photoObjectUrl);
   photoObjectUrl = URL.createObjectURL(file);
   selectedPhoto = file;
+  photoInput.setCustomValidity("");
   photoPreviewImage.src = photoObjectUrl;
   photoFileName.textContent = file.name;
   photoFileSize.textContent = formatFileSize(file.size);
@@ -421,6 +453,7 @@ const clearPhoto = () => {
   photoObjectUrl = null;
   selectedPhoto = null;
   photoInput.value = "";
+  photoInput.setCustomValidity("");
   photoPreviewImage.removeAttribute("src");
   photoFileName.textContent = "";
   photoFileSize.textContent = "";
@@ -452,6 +485,12 @@ const getFieldError = (input) => {
         "የገቡትን መረጃ ቅርጽ ያረጋግጡ።",
         "Please check the format of your entry.",
       )
+    );
+  }
+  if (input.validity.rangeOverflow) {
+    return translate(
+      "የወደፊት ቀን መምረጥ አይቻልም።",
+      "A future date cannot be selected.",
     );
   }
   if (input.validity.badInput || input.validity.typeMismatch) {
@@ -653,6 +692,13 @@ photoDropzone.addEventListener("drop", (event) => {
   photoDropzone.classList.remove("dragging");
   const [file] = event.dataTransfer.files;
   if (file) {
+    try {
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      photoInput.files = transfer.files;
+    } catch {
+      // The preview and validation still work where DataTransfer is unavailable.
+    }
     choosePhoto(file);
     updatePhotoValidation();
   }
