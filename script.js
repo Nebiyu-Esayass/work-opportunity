@@ -27,6 +27,10 @@ const submissionNoticeSecondary = document.querySelector(
   "#submission-notice-secondary",
 );
 const photoFileSize = document.querySelector("#photo-file-size");
+const SUPABASE_URL = "https://yhfeywwxdonbzuoibukk.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_T6B2dXf-3GombmlsmsRwbw_tijEQs9-";
+
 const touchedFields = new Set();
 const allowedPhotoTypes = new Set([
   "image/jpeg",
@@ -36,9 +40,8 @@ const allowedPhotoTypes = new Set([
 ]);
 const maxPhotoSize = 5 * 1024 * 1024;
 const publicSubmissionsEnabled = false;
-const submissionEndpoint =
-  "https://nqlviedjctqgidbgehcn.supabase.co/functions/v1/submit-application";
-const supabasePublishableKey = "sb_publishable_XdvYLADTdvy2iAGwvThOVw_RUh_OZSm";
+const submissionEndpoint = `${SUPABASE_URL}/functions/v1/submit-application`;
+const supabasePublishableKey = SUPABASE_ANON_KEY;
 let selectedPhoto = null;
 let photoObjectUrl = null;
 let validationAttempted = false;
