@@ -1,0 +1,17 @@
+{
+  "name": "work-opportunity",
+  "version": "1.0.0",
+  "description": "Canada Work Opportunity Application Form",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "preview": "npx serve ."
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  },
+  "devDependencies": {},
+  "keywords": ["work-opportunity", "application-form"],
+  "author": "",
+  "license": "ISC"
+}
