@@ -31,10 +31,10 @@ const photoFileSize = document.querySelector("#photo-file-size");
 // hosting provider's environment variables or a build step (see .env.example).
 // Never commit real credentials to the repository. The fallback values below
 // are for local development only.
-const SUPABASE_URL = (typeof process !== "undefined" && process.env.SUPABASE_URL) ||
+const SUPABASE_URL = (typeof process !== "undefined" && process.env.NEXT_PUBLIC_SUPABASE_URL) ||
   "https://vkkezwntacfzyctveerm.supabase.co";
 
-const SUPABASE_ANON_KEY = (typeof process !== "undefined" && process.env.SUPABASE_ANON_KEY) ||
+const SUPABASE_ANON_KEY = (typeof process !== "undefined" && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) ||
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZra2V6d250YWNmenljdHZlZXJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5Mzk5NDcsImV4cCI6MjExMjUxNTk0N30.RPd6qG3xBUpaDkBy2eU1nnzmkWzdbF-liMK8wqyqALI";
 
 const touchedFields = new Set();
